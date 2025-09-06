@@ -3,7 +3,8 @@ const app = express();
 const http = require("http").createServer(app);
 const io = require("socket.io")(http);
 
-const PORT = 5000;
+// Use Render's port OR fallback to 5000 locally
+const PORT = process.env.PORT || 5000;
 
 // serve static files
 app.use(express.static("public"));
@@ -31,5 +32,5 @@ io.on("connection", (socket) => {
 });
 
 http.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
